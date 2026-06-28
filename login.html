@@ -420,6 +420,11 @@ import {
   browserLocalPersistence,
   browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {
+  getMessaging,
+  getToken,
+  onMessage
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js";
 
 // 🔥 Firebase config (replace with your real keys)
 const firebaseConfig = {
@@ -438,7 +443,25 @@ const auth = getAuth(app);
 
 // Google login provider
 const provider = new GoogleAuthProvider();
+const messaging = getMessaging(app);
+async function enableNotifications() {
+  const permission = await Notification.requestPermission();
 
+  if (permission !== "granted") {
+    alert("Please allow notifications.");
+    return;
+  }
+
+  try {
+    const token = await getToken(messaging, {
+      vapidKey: "BN24EWVOLkZar3Bs7N4fTVC0ejgun-qNerLFSbnidrfmcs3jPJ0sNcjQWx6L59F0gxlU9ctLHtcyrCWWJ3Ceveo"
+    });
+
+    console.log("FCM Token:", token);
+  } catch (error) {
+    console.error("FCM Error:", error);
+  }
+}
 // ─── Tab state ────────────────────────────────────────────────────────────────
 let currentTab = 'login';
 
