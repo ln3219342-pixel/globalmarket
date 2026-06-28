@@ -10,6 +10,7 @@
 content="Find the best Amazon and Flipkart deals in India. Compare prices, discover trending products, exclusive discounts, electronics, fashion, home & kitchen offers, and save money with MarketWorld." />
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <title>Best Amazon & Flipkart Deals in India | MarketWorld</title>
+<link rel="manifest" href="manifest.json">
 <meta property="og:title" content="Best Amazon & Flipkart Deals in India | MarketWorld">
 <meta property="og:site_name" content="MarketWorld">
 <meta property="og:description" content="Discover best online deals and discounts on MarketWorld">
@@ -436,7 +437,11 @@ Click any category to explore best Amazon & Flipkart deals in Electronics, Fashi
   transform: scale(0.95);
 }
 </style>
-
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
 <script>
 const backBtn = document.getElementById("backToTopBtn");
 
