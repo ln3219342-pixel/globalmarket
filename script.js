@@ -508,7 +508,7 @@ function checkEmptyWishlist() {
         <div class="empty-icon">💔</div>
         <h3>Your Wishlist is Empty</h3>
         <p>Save products you love to compare and buy later</p>
-        <a href="products.html" class="btn btn-primary">Browse Products</a>
+        <a href="" class="btn btn-primary">Browse Products</a>
       </div>
     `;
   }
@@ -705,7 +705,7 @@ function initHeader() {
   if (searchBtn && searchInput) {
     const doSearch = () => {
       const q = searchInput.value.trim();
-      if (q) window.location.href = `products.html?q=${encodeURIComponent(q)}`;
+      if (q) window.location.href = `?q=${encodeURIComponent(q)}`;
     };
     searchBtn.addEventListener('click', doSearch);
     searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
